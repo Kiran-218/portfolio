@@ -1,0 +1,58 @@
+/* ============ DESIGN TOKENS ============ */
+:root {
+  /* Palette — from Kiran's moodboard */
+  --cream: #F4F1E8;        /* page background */
+  --card: #FFFFFF;         /* card surfaces */
+  --ink: #1B1717;          /* main text (noir) */
+  --ink-soft: #4A3F3A;     /* secondary text */
+  --muted: #8A7A70;        /* captions, hints */
+  --maroon: #630000;       /* primary accent */
+  --cherry: #810100;       /* links, hovers */
+  --rose: #E2B7B0;         /* light text on maroon */
+  --line: #E2DBC9;         /* warm borders */
+
+  /* Typography */
+  --font-display: 'Fraunces', Georgia, serif;
+  --font-body: 'Inter', system-ui, sans-serif;
+
+  /* Shape */
+  --radius: 12px;
+}
+
+[data-theme="dark"] {
+  --cream: #171212;      /* page bg becomes warm noir */
+  --card: #221A19;       /* cards: slightly lifted noir */
+  --ink: #F4F1E8;        /* text becomes cream */
+  --ink-soft: #C4B3AC;
+  --muted: #9A8680;
+  --cherry: #D9837B;     /* accents get LIGHTER, not darker */
+  --line: #3A2C2A;
+}
+
+/* ============ BASE ============ */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--cream);
+  color: var(--ink);
+  font-family: var(--font-body);
+  line-height: 1.7;
+  transition: background-color 0.3s ease, color 0.3s ease;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3 { font-family: var(--font-display); font-weight: 500; line-height: 1.2; }
+
+a { color: var(--cherry); text-decoration: none; transition: color 0.2s ease; }
+a:hover { color: var(--maroon); }
+
+/* Accessibility: users who opt out of motion get a calm site */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

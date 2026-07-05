@@ -1,0 +1,190 @@
+<section class="hero">
+  <!-- Decorative floating shapes -->
+  <div class="shapes" aria-hidden="true">
+    <span class="shape s1" data-speed="0.25"></span>
+    <span class="shape s2" data-speed="0.45"></span>
+    <span class="shape s3" data-speed="0.15"></span>
+  </div>
+
+  <!-- Cursor glow (desktop only) -->
+  <div class="glow" aria-hidden="true"></div>
+
+  <div class="content">
+    <p class="kicker reveal" style="--d: 0s">AI ENGINEER · EDINBURGH</p>
+    <h1 class="reveal" style="--d: 0.12s">Kiran Balamurugan</h1>
+    <p class="tagline reveal" style="--d: 0.24s">
+      I build <span id="typewriter"></span><span class="caret">|</span>
+    </p>
+    <p class="intro reveal" style="--d: 0.36s">
+      MSc Artificial Intelligence at the University of Edinburgh,
+      working on multimodal machine learning and the systems around it.
+    </p>
+    <div class="cta reveal" style="--d: 0.48s">
+      <a class="btn primary" href="/projects">See my work</a>
+      <a class="btn ghost" href="/about">About me</a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero {
+    position: relative;
+    min-height: 82vh;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+  }
+  .content {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 2rem 1.5rem;
+    width: 100%;
+    position: relative;
+    z-index: 2;
+  }
+  .kicker {
+    color: var(--cherry);
+    letter-spacing: 3px;
+    font-size: 0.78rem;
+    margin-bottom: 0.75rem;
+  }
+  h1 {
+    font-size: clamp(2.4rem, 6vw, 4.2rem);
+    letter-spacing: -0.02em;
+    margin-bottom: 0.75rem;
+  }
+  .tagline {
+    font-size: clamp(1.05rem, 2.5vw, 1.35rem);
+    color: var(--ink-soft);
+    min-height: 1.6em;
+    margin-bottom: 1rem;
+  }
+  #typewriter { color: var(--cherry); font-weight: 500; }
+  .caret {
+    color: var(--cherry);
+    animation: blink 1s step-end infinite;
+  }
+  .intro {
+    color: var(--muted);
+    max-width: 46ch;
+    margin-bottom: 2rem;
+  }
+  .cta { display: flex; gap: 0.85rem; flex-wrap: wrap; }
+  .btn {
+    padding: 0.7rem 1.4rem;
+    border-radius: 999px;
+    font-size: 0.9rem;
+    letter-spacing: 0.5px;
+    transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+  }
+  .btn:hover { transform: translateY(-2px); }
+  .btn.primary { background: var(--maroon); color: var(--rose); }
+  .btn.primary:hover { background: var(--cherry); color: var(--cream); }
+  .btn.ghost { border: 1px solid var(--line); color: var(--ink-soft); }
+  .btn.ghost:hover { border-color: var(--cherry); color: var(--cherry); }
+
+  /* Entrance: each .reveal fades up, staggered by its --d delay */
+  .reveal {
+    opacity: 0;
+    animation: fadeUp 0.7s ease forwards;
+    animation-delay: var(--d, 0s);
+  }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(18px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes blink { 50% { opacity: 0; } }
+
+  /* Floating shapes */
+  .shape {
+    position: absolute;
+    border-radius: 50%;
+    opacity: 0.5;
+    animation: floaty 7s ease-in-out infinite;
+  }
+  .s1 { width: 140px; height: 140px; background: var(--rose); top: 14%; right: 8%; }
+  .s2 { width: 46px; height: 46px; background: var(--maroon); top: 32%; right: 22%; animation-delay: 1.2s; opacity: 0.35; }
+  .s3 { width: 22px; height: 22px; background: var(--cherry); bottom: 22%; right: 12%; animation-delay: 2.4s; opacity: 0.4; }
+  @keyframes floaty {
+    0%, 100% { transform: translateY(0) translate3d(0, var(--parallax, 0px), 0); }
+    50%      { transform: translateY(-16px) translate3d(0, var(--parallax, 0px), 0); }
+  }
+
+  /* Cursor glow — only on devices with a real pointer */
+  .glow { display: none; }
+  @media (hover: hover) and (pointer: fine) {
+    .glow {
+      display: block;
+      position: absolute;
+      width: 480px;
+      height: 480px;
+      border-radius: 50%;
+      background: radial-gradient(circle, color-mix(in srgb, var(--cherry) 9%, transparent) 0%, transparent 65%);
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+      z-index: 1;
+      left: 70%;
+      top: 40%;
+      transition: left 0.4s ease-out, top 0.4s ease-out;
+    }
+  }
+</style>
+
+<script>
+    const words = [
+  'multimodal ML systems',
+  'propaganda detectors',
+  'RAG pipelines',
+  'things that learn',
+];
+  // ---- Typewriter ----
+  const tw = document.getElementById('typewriter');
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+if (tw) {
+  if (reduceMotion) {
+    tw.textContent = words[0]; // calm version: no animation
+  } else {
+    let wordIndex = 0, charIndex = 0, deleting = false;
+    const tick = () => {
+      const word = words[wordIndex];
+      charIndex += deleting ? -1 : 1;
+      tw.textContent = word.slice(0, charIndex);
+      if (!deleting && charIndex === word.length) {
+        deleting = true;
+        setTimeout(tick, 1800);
+      } else if (deleting && charIndex === 0) {
+        deleting = false;
+        wordIndex = (wordIndex + 1) % words.length;
+        setTimeout(tick, 450);
+      } else {
+        setTimeout(tick, deleting ? 35 : 75);
+      }
+    };
+    setTimeout(tick, 900);
+  }
+}
+
+  // ---- Parallax shapes on scroll ----
+  const shapes = document.querySelectorAll<HTMLElement>('.shape');
+  if (!reduceMotion && shapes.length) {
+    window.addEventListener('scroll', () => {
+      const y = window.scrollY;
+      shapes.forEach((el) => {
+        const speed = parseFloat(el.dataset.speed || '0.2');
+        el.style.setProperty('--parallax', `${y * speed * -1}px`);
+      });
+    }, { passive: true });
+  }
+
+  // ---- Cursor glow follows the mouse ----
+  const glow = document.querySelector<HTMLElement>('.glow');
+  const hero = document.querySelector<HTMLElement>('.hero');
+  if (glow && hero && !reduceMotion) {
+    hero.addEventListener('mousemove', (e) => {
+      const rect = hero.getBoundingClientRect();
+      glow.style.left = `${e.clientX - rect.left}px`;
+      glow.style.top = `${e.clientY - rect.top}px`;
+    });
+  }
+</script>
