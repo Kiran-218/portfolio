@@ -1,0 +1,59 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+export async function getStaticPaths() {
+  const projects = await getCollection('projects');
+  return projects.map((p) => ({
+    params: { id: p.id },
+    props: { project: p },
+  }));
+}
+
+const { project } = Astro.props;
+const { Content } = await render(project);
+---
+<BaseLayout title={`${project.data.title} — Kiran Balamurugan`} description={project.data.summary}>
+  <article class="detail">
+    <div class="inner">
+      <a class="back" href="/projects">← All projects</a>
+      <p class="category">{project.data.category.toUpperCase()}</p>
+      <h1>{project.data.title}</h1>
+      <p class="summary">{project.data.summary}</p>
+      <div class="tags">
+        {project.data.tags.map((t) => <span class="tag">{t}</span>)}
+      </div>
+      <div class="prose">
+        <Content />
+      </div>
+    </div>
+  </article>
+</BaseLayout>
+
+<style>
+  .detail { padding: 3rem 0 5rem; }
+  .inner { max-width: 720px; margin: 0 auto; padding: 0 1.5rem; }
+  .back { font-size: 0.85rem; letter-spacing: 1px; display: inline-block; margin-bottom: 2rem; }
+  .category { font-size: 0.72rem; letter-spacing: 2px; color: var(--cherry); margin-bottom: 0.6rem; }
+  h1 { font-size: clamp(1.8rem, 4.5vw, 2.8rem); margin-bottom: 1rem; }
+  .summary { color: var(--ink-soft); font-size: 1.05rem; margin-bottom: 1.25rem; }
+  .tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 2.5rem; }
+  .tag {
+    font-size: 0.72rem;
+    padding: 0.25rem 0.7rem;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--maroon) 8%, transparent);
+    color: var(--maroon);
+  }
+  .prose :global(h2) { font-size: 1.4rem; margin: 2rem 0 0.75rem; }
+  .prose :global(h3) { font-size: 1.15rem; margin: 1.5rem 0 0.5rem; }
+  .prose :global(p) { margin-bottom: 1rem; color: var(--ink-soft); }
+  .prose :global(ul), .prose :global(ol) { margin: 0 0 1rem 1.25rem; color: var(--ink-soft); }
+  .prose :global(li) { margin-bottom: 0.4rem; }
+  .prose :global(code) {
+    background: color-mix(in srgb, var(--maroon) 8%, transparent);
+    padding: 0.1rem 0.4rem;
+    border-radius: 4px;
+    font-size: 0.88em;
+  }
+</style>

@@ -1,0 +1,65 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const projects = (await getCollection('projects'))
+  .sort((a, b) => a.data.order - b.data.order);
+---
+<BaseLayout title="Projects — Kiran Balamurugan">
+  <section class="listing">
+    <div class="inner">
+      <p class="kicker reveal-on-scroll">ALL PROJECTS</p>
+      <h1 class="reveal-on-scroll">Work</h1>
+      <div class="grid">
+        {projects.map((p, i) => (
+          <a class={`card reveal-on-scroll ${p.data.featured ? 'featured' : ''}`}
+            href={`/projects/${p.id}`}
+            style={`--stagger: ${i * 0.08}s`}
+          >
+            <p class="category">{p.data.category.toUpperCase()}</p>
+            <h3>{p.data.title}</h3>
+            <p class="summary">{p.data.summary}</p>
+            <div class="tags">
+              {p.data.tags.map((t) => <span class="tag">{t}</span>)}
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .listing { padding: 4rem 0 5rem; }
+  .inner { max-width: 960px; margin: 0 auto; padding: 0 1.5rem; }
+  .kicker { color: var(--cherry); letter-spacing: 3px; font-size: 0.78rem; margin-bottom: 0.5rem; }
+  h1 { font-size: clamp(2rem, 5vw, 3rem); margin-bottom: 2.5rem; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.25rem; }
+  .card {
+    display: block;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 1.5rem;
+    color: inherit;
+    transition: transform 0.25s ease, border-color 0.25s ease, background-color 0.3s ease;
+  }
+  .card:hover { transform: translateY(-5px); border-color: var(--cherry); color: inherit; }
+  .card.featured { background: var(--maroon); border-color: var(--maroon); }
+  .card.featured .category { color: var(--rose); }
+  .card.featured h3, .card.featured .summary { color: var(--cream); }
+  .card.featured .summary { opacity: 0.85; }
+  .card.featured .tag { background: color-mix(in srgb, var(--cream) 12%, transparent); color: var(--rose); }
+  .category { font-size: 0.7rem; letter-spacing: 2px; color: var(--cherry); margin-bottom: 0.6rem; }
+  h3 { font-size: 1.25rem; margin-bottom: 0.6rem; }
+  .summary { font-size: 0.9rem; color: var(--ink-soft); margin-bottom: 1rem; }
+  .tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .tag {
+    font-size: 0.72rem;
+    padding: 0.25rem 0.7rem;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--maroon) 8%, transparent);
+    color: var(--maroon);
+    letter-spacing: 0.5px;
+  }
+</style>
