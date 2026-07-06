@@ -1,0 +1,73 @@
+---
+const links = [
+  { label: 'Email', href: 'mailto:kiranbalamurugan@gmail.com', handle: 'kiranbalamurugan@gmail.com' },
+  { label: 'GitHub', href: 'https://github.com/Kiran-218', handle: 'github.com/Kiran-218' },
+  { label: 'LinkedIn', href: 'https://www.linkedin.com/in/kiran-balamurugan-b4a029234', handle: 'linkedin.com/in/kiran-balamurugan' },
+];
+---
+<section class="contact" id="contact">
+  <div class="inner">
+    <p class="kicker reveal-on-scroll">GET IN TOUCH</p>
+    <h2 class="reveal-on-scroll">Let's talk</h2>
+    <p class="blurb reveal-on-scroll" style="--stagger: 0.1s">
+      I'm graduating in August 2026 and looking for AI engineering roles.
+      If you're hiring, collaborating, or just curious about my work — my inbox is open.
+    </p>
+    <div class="links">
+      {links.map((link, i) => (
+        <a class="link-card reveal-on-scroll"
+          style={`--stagger: ${0.2 + i * 0.1}s`}
+          href={link.href}
+          target={link.href.startsWith('mailto') ? undefined : '_blank'}
+          rel={link.href.startsWith('mailto') ? undefined : 'noopener noreferrer'}
+        >
+          <span class="label">{link.label}</span>
+          <span class="handle">{link.handle}</span>
+          <span class="arrow" aria-hidden="true">→</span>
+        </a>
+      ))}
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>Designed & built by Kiran Balamurugan · Astro · {new Date().getFullYear()}</p>
+</footer>
+
+<style>
+  .contact { padding: 4rem 0 5rem; }
+  .inner { max-width: 960px; margin: 0 auto; padding: 0 1.5rem; }
+  .kicker { color: var(--cherry); letter-spacing: 3px; font-size: 0.78rem; margin-bottom: 0.5rem; }
+  h2 { font-size: clamp(1.8rem, 4vw, 2.6rem); margin-bottom: 1rem; }
+  .blurb { color: var(--ink-soft); max-width: 52ch; margin-bottom: 2rem; }
+  .links { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; }
+  .link-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    position: relative;
+    padding: 1.1rem 1.25rem;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    transition: transform 0.25s ease, border-color 0.25s ease;
+  }
+  .link-card:hover { transform: translateY(-4px); border-color: var(--cherry); }
+  .label { font-size: 0.75rem; letter-spacing: 2px; color: var(--cherry); text-transform: uppercase; }
+  .handle { font-size: 0.9rem; color: var(--ink); word-break: break-all; }
+  .arrow {
+    position: absolute;
+    right: 1.1rem;
+    top: 1.1rem;
+    color: var(--muted);
+    transition: transform 0.25s ease, color 0.25s ease;
+  }
+  .link-card:hover .arrow { transform: translateX(4px); color: var(--cherry); }
+  footer {
+    border-top: 1px solid var(--line);
+    padding: 1.5rem;
+    text-align: center;
+    font-size: 0.8rem;
+    color: var(--muted);
+  }
+</style>
