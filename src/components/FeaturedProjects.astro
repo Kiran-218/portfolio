@@ -62,30 +62,5 @@ const projects = (await getCollection('projects'))
     letter-spacing: 0.5px;
   }
 
-  /* Scroll reveal: hidden until .visible is added */
-  .reveal-on-scroll {
-    opacity: 0;
-    transform: translateY(24px);
-    transition: opacity 0.7s ease, transform 0.7s ease;
-    transition-delay: var(--stagger, 0s);
-  }
-  .reveal-on-scroll.visible { opacity: 1; transform: translateY(0); }
-  @media (prefers-reduced-motion: reduce) {
-    .reveal-on-scroll { opacity: 1; transform: none; }
-  }
 </style>
 
-<script>
-  const observer = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('visible');
-          observer.unobserve(entry.target); // reveal once, then stop watching
-        }
-      });
-    },
-    { threshold: 0.15 }
-  );
-  document.querySelectorAll('.reveal-on-scroll').forEach((el) => observer.observe(el));
-</script>

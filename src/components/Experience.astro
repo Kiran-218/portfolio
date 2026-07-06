@@ -1,0 +1,102 @@
+---
+const roles = [
+  {
+    title: 'Media Captioning Editor',
+    org: 'University of Edinburgh — DLAM',
+    period: 'Nov 2025 — Present',
+    location: 'Edinburgh · Part-time',
+    points: [
+      'Edit and quality-assure machine-generated captions for University media, meeting accessibility compliance standards and production deadlines.',
+      'Manage an independent workload across concurrent projects with detailed QA reporting.',
+      'Member of the Captioning Standards Committee — co-write and maintain the University\'s captioning style guide, setting conventions for consistency and accessibility.',
+    ],
+  },
+  {
+    title: 'AI-Powered Workflow Automation Extern',
+    org: 'Outamation (via Extern)',
+    period: 'May 2025 — Jul 2025',
+    location: 'Remote · US-based',
+    points: [
+      'Developed a RAG pipeline for querying and extracting information from mortgage documents — bank statements, appraisal reports, contracts, pay slips.',
+      'Implemented hybrid retrieval (dense embeddings + keyword search) with LlamaIndex and bge-small-en-v1.5 to improve answer relevance.',
+      'Designed a caching layer for frequent queries, cutting latency on repeated document questions.',
+    ],
+  },
+];
+---
+<section class="experience" id="experience">
+  <div class="inner">
+    <p class="kicker reveal-on-scroll">WHERE I'VE WORKED</p>
+    <h2 class="reveal-on-scroll">Experience</h2>
+    <div class="timeline">
+      {roles.map((role, i) => (
+        <div class="entry reveal-on-scroll" style={`--stagger: ${i * 0.12}s`}>
+          <div class="dot" aria-hidden="true"></div>
+          <div class="body">
+            <div class="meta">
+              <span class="period">{role.period}</span>
+              <span class="location">{role.location}</span>
+            </div>
+            <h3>{role.title}</h3>
+            <p class="org">{role.org}</p>
+            <ul>
+              {role.points.map((pt) => <li>{pt}</li>)}
+            </ul>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .experience { padding: 4rem 0; }
+  .inner { max-width: 960px; margin: 0 auto; padding: 0 1.5rem; }
+  .kicker { color: var(--cherry); letter-spacing: 3px; font-size: 0.78rem; margin-bottom: 0.5rem; }
+  h2 { font-size: clamp(1.8rem, 4vw, 2.6rem); margin-bottom: 2.5rem; }
+  .timeline {
+    position: relative;
+    padding-left: 1.75rem;
+    border-left: 2px solid var(--line);
+    display: flex;
+    flex-direction: column;
+    gap: 2.5rem;
+  }
+  .entry { position: relative; }
+  .dot {
+    position: absolute;
+    left: calc(-1.75rem - 7px);
+    top: 6px;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--maroon);
+    border: 3px solid var(--cream);
+    transition: background-color 0.3s ease, border-color 0.3s ease;
+  }
+  .meta {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    font-size: 0.78rem;
+    letter-spacing: 1px;
+    margin-bottom: 0.4rem;
+  }
+  .period { color: var(--cherry); }
+  .location { color: var(--muted); }
+  h3 { font-size: 1.2rem; margin-bottom: 0.15rem; }
+  .org { color: var(--ink-soft); font-size: 0.9rem; margin-bottom: 0.75rem; }
+  ul { list-style: none; display: flex; flex-direction: column; gap: 0.45rem; }
+  li {
+    font-size: 0.9rem;
+    color: var(--ink-soft);
+    padding-left: 1.1rem;
+    position: relative;
+  }
+  li::before {
+    content: '—';
+    position: absolute;
+    left: 0;
+    color: var(--cherry);
+  }
+</style>

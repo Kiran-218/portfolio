@@ -56,3 +56,15 @@ a:hover { color: var(--maroon); }
     scroll-behavior: auto !important;
   }
 }
+
+/* ============ SCROLL REVEAL (site-wide) ============ */
+.reveal-on-scroll {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+  transition-delay: var(--stagger, 0s);
+}
+.reveal-on-scroll.visible { opacity: 1; transform: translateY(0); }
+@media (prefers-reduced-motion: reduce) {
+  .reveal-on-scroll { opacity: 1; transform: none; }
+}

@@ -1,0 +1,52 @@
+---
+const skillGroups = [
+  {
+    label: 'Machine learning',
+    skills: ['PyTorch', 'scikit-learn', 'Transformers', 'CNNs (ResNet, Swin)', 'Clustering (HDBSCAN, UMAP)'],
+  },
+  {
+    label: 'NLP & LLMs',
+    skills: ['RAG (LlamaIndex)', 'Neural machine translation', 'Multimodal models (CLIP)', 'LLM evaluation', 'BLEU / ChrF'],
+  },
+  {
+    label: 'Data & tools',
+    skills: ['Python', 'pandas / NumPy', 'Git', 'LaTeX', 'GPU cluster computing'],
+  },
+];
+---
+<section class="skills" id="skills">
+  <div class="inner">
+    <p class="kicker reveal-on-scroll">WHAT I WORK WITH</p>
+    <h2 class="reveal-on-scroll">Skills</h2>
+    <div class="groups">
+      {skillGroups.map((group, gi) => (
+        <div class="group reveal-on-scroll" style={`--stagger: ${gi * 0.12}s`}>
+          <h3>{group.label}</h3>
+          <div class="chips">
+            {group.skills.map((s) => <span class="chip">{s}</span>)}
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .skills { padding: 4rem 0; }
+  .inner { max-width: 960px; margin: 0 auto; padding: 0 1.5rem; }
+  .kicker { color: var(--cherry); letter-spacing: 3px; font-size: 0.78rem; margin-bottom: 0.5rem; }
+  h2 { font-size: clamp(1.8rem, 4vw, 2.6rem); margin-bottom: 2rem; }
+  .groups { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.5rem; }
+  h3 { font-size: 1rem; color: var(--maroon); margin-bottom: 0.9rem; }
+  .chips { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .chip {
+    font-size: 0.82rem;
+    padding: 0.4rem 0.9rem;
+    border-radius: 999px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    color: var(--ink-soft);
+    transition: border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+  }
+  .chip:hover { border-color: var(--cherry); color: var(--cherry); transform: translateY(-2px); }
+</style>
