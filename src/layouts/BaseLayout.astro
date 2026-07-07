@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css';
 import Nav from '../components/Nav.astro';
+import { ClientRouter } from 'astro:transitions';
 
 interface Props {
   title: string;
@@ -16,6 +17,7 @@ const { title, description = 'Portfolio of Kiran Balamurugan — AI engineer bui
     <link rel="canonical" href={new URL(Astro.url.pathname, 'https://kiranbalamurugan.vercel.app')} />
     <meta name="theme-color" content="#F4F1E8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <ClientRouter />
 
     <!-- OpenGraph: how the link unfurls on LinkedIn, WhatsApp, iMessage, Slack -->
     <meta property="og:type" content="website" />
@@ -42,18 +44,21 @@ const { title, description = 'Portfolio of Kiran Balamurugan — AI engineer bui
     <Nav />
     <slot />
     <script>
-      const observer = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-              entry.target.classList.add('visible');
-              observer.unobserve(entry.target);
-            }
-          });
-        },
-        { threshold: 0.15 }
-      );
-      document.querySelectorAll('.reveal-on-scroll').forEach((el) => observer.observe(el));
+      function setupReveals() {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+                observer.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.15 }
+        );
+        document.querySelectorAll('.reveal-on-scroll').forEach((el) => observer.observe(el));
+      }
+      document.addEventListener('astro:page-load', setupReveals);
     </script>
   </body>
 </html>
