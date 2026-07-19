@@ -4,6 +4,7 @@ summary: Wrote custom Triton GPU kernels for GLM-ASR inference — FlashAttentio
 tags: [Triton, CUDA/GPU, FlashAttention, Systems]
 category: Coursework
 order: 2
+repo: https://github.com/Kiran-218/edin-mls-26-spring
 ---
 
 ## The problem

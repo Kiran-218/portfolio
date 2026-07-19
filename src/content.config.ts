@@ -10,6 +10,7 @@ const projects = defineCollection({
     category: z.string(),
     featured: z.boolean().default(false),
     order: z.number().default(99),
+    repo: z.string().optional(),
   }),
 });
 
