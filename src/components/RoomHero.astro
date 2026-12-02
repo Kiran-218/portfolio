@@ -1,0 +1,329 @@
+---
+import { getCollection } from 'astro:content';
+import { hotspots, ROOM_SIZE } from '../data/room';
+
+// Put a square photo/illustration at public/avatar.jpg and set this to '/avatar.jpg'.
+// While it's null, the badge shows a "K" monogram instead.
+const avatarSrc: string | null = null;
+
+const projects = await getCollection('projects');
+const byId = new Map(projects.map((p) => [p.id, p]));
+
+const pct = (v: number, total: number) => `${((v / total) * 100).toFixed(3)}%`;
+
+const spots = hotspots.map((h) => {
+  const [x1, y1, x2, y2] = h.box;
+  const style = [
+    `left:${pct(x1, ROOM_SIZE.width)}`,
+    `top:${pct(y1, ROOM_SIZE.height)}`,
+    `width:${pct(x2 - x1, ROOM_SIZE.width)}`,
+    `height:${pct(y2 - y1, ROOM_SIZE.height)}`,
+  ].join(';');
+
+  if (h.kind === 'project') {
+    const p = byId.get(h.project);
+    if (!p) throw new Error(`room.ts: no project file called "${h.project}.md"`);
+    return {
+      id: h.id,
+      label: h.label,
+      style,
+      category: p.data.category,
+      title: p.data.title,
+      body: [p.data.summary],
+      tags: p.data.tags,
+      links: [
+        { href: `/projects/${p.id}`, text: 'Read the full write-up →', primary: true },
+        ...(p.data.repo ? [{ href: p.data.repo, text: 'Code on GitHub', primary: false }] : []),
+      ],
+    };
+  }
+  return {
+    id: h.id,
+    label: h.label,
+    style,
+    category: h.category,
+    title: h.title,
+    body: h.body,
+    tags: [] as string[],
+    links: h.link ? [{ ...h.link, primary: true }] : [],
+  };
+});
+---
+<section class="room-hero" aria-labelledby="room-title">
+  <div class="intro">
+    <div class="badge" aria-hidden={avatarSrc ? undefined : 'true'}>
+      {avatarSrc
+        ? <img src={avatarSrc} alt="Kiran Balamurugan" width="96" height="96" />
+        : <span>K</span>}
+    </div>
+    <div class="intro-text">
+      <p class="kicker">AI ENGINEER · EDINBURGH</p>
+      <h1 id="room-title">Kiran Balamurugan</h1>
+      <p class="lede">
+        MSc Artificial Intelligence at the University of Edinburgh, working on
+        multimodal machine learning and the systems around it.
+      </p>
+      <p class="hint">
+        <span class="hint-dot" aria-hidden="true"></span>
+        This is my room. Pick anything in it to see what I've been working on.
+      </p>
+    </div>
+    <div class="intro-cta">
+      <a class="btn primary" href="#work">Prefer a list?</a>
+      <a class="btn ghost" href="/Kiran_Balamurugan_CV.pdf" target="_blank" rel="noopener">CV</a>
+    </div>
+  </div>
+
+  <div class="room" style={`aspect-ratio:${ROOM_SIZE.width} / ${ROOM_SIZE.height}`}>
+    <img
+      src="/room-1600.webp"
+      srcset="/room-960.webp 960w, /room-1600.webp 1600w, /room-2576.webp 2576w"
+      sizes="(min-width: 1280px) 1240px, 100vw"
+      width={ROOM_SIZE.width}
+      height={ROOM_SIZE.height}
+      alt="An illustrated cutaway of Kiran's room at dusk: Edinburgh Castle through the window, a desk with two monitors, an EEG headset, a vinyl record, a GPU tower, a lemon loaf on a side table and a judo gi with a red belt on the wall."
+      fetchpriority="high"
+      decoding="async"
+    />
+    {spots.map((s) => (
+      <button
+        type="button"
+        class="spot"
+        style={s.style}
+        data-open={`panel-${s.id}`}
+        aria-haspopup="dialog"
+        aria-label={`${s.label}: ${s.title}`}
+      >
+        <span class="label">{s.label}</span>
+        <span class="dot" aria-hidden="true"></span>
+      </button>
+    ))}
+  </div>
+
+  {spots.map((s) => (
+    <dialog class="panel" id={`panel-${s.id}`} aria-labelledby={`panel-${s.id}-title`}>
+      <button type="button" class="close" data-close aria-label="Close">×</button>
+      <p class="p-category">{s.category.toUpperCase()}</p>
+      <h2 id={`panel-${s.id}-title`}>{s.title}</h2>
+      {s.body.map((para) => <p class="p-body">{para}</p>)}
+      {s.tags.length > 0 && (
+        <div class="tags">{s.tags.map((t) => <span class="tag">{t}</span>)}</div>
+      )}
+      {s.links.length > 0 && (
+        <div class="p-links">
+          {s.links.map((l) => (
+            <a
+              class={l.primary ? 'btn primary' : 'btn ghost'}
+              href={l.href}
+              {...(l.href.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+            >{l.text}</a>
+          ))}
+        </div>
+      )}
+    </dialog>
+  ))}
+</section>
+
+<style>
+  .room-hero {
+    --night: #333147;
+    background: var(--night);
+    color: #F4F1E8;
+    padding: 2.5rem 1.25rem 3rem;
+  }
+
+  /* ---------- intro card ---------- */
+  .intro {
+    max-width: 1240px;
+    margin: 0 auto 1.75rem;
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    gap: 1.5rem;
+    align-items: center;
+  }
+  .badge {
+    width: 96px;
+    height: 96px;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 3px solid #E2B7B0;
+    background: #630000;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+  }
+  .badge img { width: 100%; height: 100%; object-fit: cover; }
+  .badge span { font-family: var(--font-display); font-size: 2.6rem; color: #F4F1E8; }
+  .kicker { color: #E2B7B0; letter-spacing: 3px; font-size: 0.75rem; margin-bottom: 0.3rem; }
+  h1 { font-size: clamp(2rem, 4.5vw, 3rem); letter-spacing: -0.02em; margin-bottom: 0.4rem; }
+  .lede { color: #D9CFC4; max-width: 58ch; margin-bottom: 0.6rem; }
+  .hint { color: #F4F1E8; font-size: 0.92rem; display: flex; align-items: center; gap: 0.6rem; }
+  .hint-dot, .dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #F2C14E;
+    box-shadow: 0 0 0 0 rgba(242, 193, 78, 0.7);
+    animation: pulse 2.2s ease-out infinite;
+    flex-shrink: 0;
+  }
+  @keyframes pulse {
+    0% { box-shadow: 0 0 0 0 rgba(242, 193, 78, 0.65); }
+    70% { box-shadow: 0 0 0 12px rgba(242, 193, 78, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(242, 193, 78, 0); }
+  }
+  .intro-cta { display: flex; gap: 0.6rem; flex-wrap: wrap; justify-content: flex-end; }
+
+  .btn {
+    display: inline-block;
+    padding: 0.6rem 1.2rem;
+    border-radius: 999px;
+    font-size: 0.88rem;
+    letter-spacing: 0.4px;
+    transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+  }
+  .btn:hover { transform: translateY(-2px); }
+  .btn.primary { background: #810100; color: #F4F1E8; border: 1px solid #810100; }
+  .btn.primary:hover { background: #630000; color: #F4F1E8; }
+  .btn.ghost { border: 1px solid rgba(244, 241, 232, 0.45); color: #F4F1E8; }
+  .btn.ghost:hover { border-color: #E2B7B0; color: #E2B7B0; }
+
+  /* ---------- the room ---------- */
+  .room {
+    position: relative;
+    max-width: 1240px;
+    margin: 0 auto;
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.35);
+  }
+  .room img { display: block; width: 100%; height: 100%; }
+
+  .spot {
+    position: absolute;
+    background: transparent;
+    border: 2px solid transparent;
+    border-radius: 14px;
+    cursor: pointer;
+    padding: 0;
+    transition: border-color 0.2s ease, background-color 0.2s ease;
+  }
+  .spot:hover, .spot:focus-visible {
+    border-color: rgba(242, 193, 78, 0.9);
+    background: rgba(242, 193, 78, 0.12);
+    outline: none;
+  }
+  .label {
+    position: absolute;
+    left: 50%;
+    top: 0;
+    transform: translate(-50%, -55%);
+    white-space: nowrap;
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: clamp(0.68rem, 1vw, 0.85rem);
+    padding: 0.2rem 0.65rem;
+    border-radius: 999px;
+    background: rgba(27, 23, 23, 0.82);
+    color: #F4F1E8;
+    border: 1px solid rgba(226, 183, 176, 0.5);
+    pointer-events: none;
+    transition: background-color 0.2s ease;
+  }
+  .spot:hover .label, .spot:focus-visible .label { background: #810100; }
+  .dot {
+    display: none;
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+  }
+
+  /* Small screens: name tags would crowd the picture, so show pulsing dots
+     instead (tap one to open it). The full list sits just below the room. */
+  @media (max-width: 860px) {
+    .intro { grid-template-columns: auto 1fr; }
+    .intro-cta { grid-column: 1 / -1; justify-content: flex-start; }
+    .label { display: none; }
+    .dot { display: block; }
+    .room { border-radius: 12px; }
+  }
+  @media (max-width: 520px) {
+    .room-hero { padding: 1.75rem 0.75rem 2.25rem; }
+    .intro { grid-template-columns: 1fr; gap: 1rem; }
+    .badge { width: 72px; height: 72px; }
+    .badge span { font-size: 2rem; }
+  }
+
+  /* ---------- project panel ---------- */
+  .panel {
+    width: min(560px, calc(100vw - 2rem));
+    max-height: calc(100vh - 3rem);
+    margin: auto;
+    padding: 2rem 2rem 1.75rem;
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    background: var(--card);
+    color: var(--ink);
+    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.35);
+  }
+  .panel[open] { animation: rise 0.25s ease-out; }
+  .panel::backdrop { background: rgba(27, 23, 23, 0.55); backdrop-filter: blur(3px); }
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(14px) scale(0.98); }
+    to { opacity: 1; transform: none; }
+  }
+  .close {
+    position: absolute;
+    top: 0.9rem;
+    right: 0.9rem;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: 1px solid var(--line);
+    background: transparent;
+    color: var(--ink);
+    font-size: 1.3rem;
+    line-height: 1;
+    cursor: pointer;
+  }
+  .close:hover { border-color: var(--cherry); color: var(--cherry); }
+  .p-category { font-size: 0.7rem; letter-spacing: 2px; color: var(--cherry); margin: 0 2.5rem 0.5rem 0; }
+  .panel h2 { font-size: 1.5rem; margin: 0 2rem 0.9rem 0; }
+  .p-body { color: var(--ink-soft); margin-bottom: 0.8rem; }
+  .tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 1rem 0 0.25rem; }
+  .tag {
+    font-size: 0.72rem;
+    padding: 0.25rem 0.7rem;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--maroon) 8%, transparent);
+    color: var(--maroon);
+  }
+  :global([data-theme='dark']) .tag { color: var(--rose); }
+  .p-links { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1.25rem; }
+  .panel .btn.ghost { border-color: var(--line); color: var(--ink); }
+  .panel .btn.ghost:hover { border-color: var(--cherry); color: var(--cherry); }
+</style>
+
+<script>
+  function setupRoom() {
+    document.querySelectorAll<HTMLButtonElement>('.room .spot').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const panel = document.getElementById(btn.dataset.open ?? '') as HTMLDialogElement | null;
+        panel?.showModal();
+      });
+    });
+    document.querySelectorAll<HTMLDialogElement>('dialog.panel').forEach((panel) => {
+      panel.querySelector('[data-close]')?.addEventListener('click', () => panel.close());
+      // Clicking the dimmed backdrop (outside the card) closes the panel.
+      panel.addEventListener('click', (e) => {
+        if (e.target === panel) {
+          const r = panel.getBoundingClientRect();
+          const inside = e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom;
+          if (!inside) panel.close();
+        }
+      });
+    });
+  }
+  document.addEventListener('astro:page-load', setupRoom);
+</script>
