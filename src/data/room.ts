@@ -120,16 +120,9 @@ export const hotspots: Hotspot[] = [
     category: 'About',
     title: 'Hi, I’m Kiran',
     body: [
-      'I did my MSc in Artificial Intelligence at the University of Edinburgh, graduating in November 2026, after a BE in Electronics and Communication Engineering at Anna University.',
-      'Outside work you’ll find me on the judo mat — that’s my red belt on the hook.',
+      'I did my MSc in Artificial Intelligence at the University of Edinburgh, and graduated in November 2026, after a BE in Electronics and Communication Engineering at Anna University.',
+      'Outside work you’ll find me on the judo mat (that’s my red belt on the hook) or in the kitchen, baking. I find the slow, step-by-step process the best way to switch off. I’m always hunting for a new album to play on repeat, and I can lose whole afternoons in Blackwell’s without noticing. If I’m reading, it’s probably a thriller.',
     ],
     link: { href: '/about', text: 'More about me ▸' },
-  },
-  {
-    id: 'baking', kind: 'custom', label: 'Off the clock', box: [1810, 880, 2200, 1060], labelBottom: true,
-    line: 'And when I’m not at the desk, I’m baking.',
-    category: 'Off the clock',
-    title: 'Lemon loaf',
-    body: ['I love baking.'],
   },
 ];
