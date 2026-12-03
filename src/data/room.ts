@@ -50,7 +50,7 @@ export const hotspots: Hotspot[] = [
     label: 'Artist recommender', box: [1580, 775, 1790, 900] },
   {
     id: 'wayfair', kind: 'custom', label: 'Wayfair AI agents', box: [1745, 225, 2080, 575],
-    category: 'Externship · Wayfair · Sep–Nov 2026',
+    category: 'Externship · Wayfair via Extern · Remote, US',
     title: 'Market-intelligence AI agents in n8n',
     body: [
       'Completed five projects building market-intelligence AI agents in n8n, including a consumer trend discovery agent that scans sources such as Amazon and design blogs to spot rising area-rug trends and explain why they are rising.',
