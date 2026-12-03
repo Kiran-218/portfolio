@@ -6,8 +6,9 @@ import { ClientRouter } from 'astro:transitions';
 interface Props {
   title: string;
   description?: string;
+  overlayNav?: boolean;
 }
-const { title, description = 'Portfolio of Kiran Balamurugan — AI engineer building multimodal ML systems.' } = Astro.props;
+const { title, overlayNav = false, description = 'Portfolio of Kiran Balamurugan — AI engineer building multimodal ML systems.' } = Astro.props;
 ---
 <html lang="en">
   <head>
@@ -33,7 +34,7 @@ const { title, description = 'Portfolio of Kiran Balamurugan — AI engineer bui
     <title>{title}</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,500&family=Outfit:wght@500;600;700&family=Rubik:wght@400;500&display=swap" rel="stylesheet" />
     <script is:inline>
       function applyTheme() {
         if (localStorage.getItem('theme') === 'dark') {
@@ -47,7 +48,7 @@ const { title, description = 'Portfolio of Kiran Balamurugan — AI engineer bui
     </script>
   </head>
   <body>
-    <Nav />
+    <Nav overlay={overlayNav} />
     <slot />
     <script>
       function setupReveals() {

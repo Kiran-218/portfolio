@@ -1,7 +1,7 @@
 /* ============ DESIGN TOKENS ============ */
 :root {
   /* Palette — from Kiran's moodboard */
-  --cream: #F4F1E8;        /* page background */
+  --cream: #FBF6EC;        /* page background */
   --card: #FFFFFF;         /* card surfaces */
   --ink: #1B1717;          /* main text (noir) */
   --ink-soft: #4A3F3A;     /* secondary text */
@@ -12,8 +12,9 @@
   --line: #E2DBC9;         /* warm borders */
 
   /* Typography */
-  --font-display: 'Fraunces', Georgia, serif;
-  --font-body: 'Inter', system-ui, sans-serif;
+  --font-display: 'Outfit', system-ui, sans-serif;
+  --font-accent: 'Fraunces', Georgia, serif;   /* italic name tags */
+  --font-body: 'Rubik', system-ui, sans-serif;
 
   /* Shape */
   --radius: 12px;
@@ -43,7 +44,7 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-h1, h2, h3 { font-family: var(--font-display); font-weight: 500; line-height: 1.2; }
+h1, h2, h3 { font-family: var(--font-display); font-weight: 700; line-height: 1.2; letter-spacing: -0.01em; }
 
 a { color: var(--cherry); text-decoration: none; transition: color 0.2s ease; }
 a:hover { color: var(--maroon); }

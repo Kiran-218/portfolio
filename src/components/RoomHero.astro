@@ -2,22 +2,21 @@
 import { getCollection } from 'astro:content';
 import { hotspots, ROOM_SIZE } from '../data/room';
 
-// Put a square photo/illustration at public/avatar.jpg and set this to '/avatar.jpg'.
-// While it's null, the badge shows a "K" monogram instead.
-const avatarSrc: string | null = '/avatar.jpg';
-
 const projects = await getCollection('projects');
 const byId = new Map(projects.map((p) => [p.id, p]));
 
 const pct = (v: number, total: number) => `${((v / total) * 100).toFixed(3)}%`;
+// Outline colours cycle through the room's own palette.
+const tints = ['#E8A0A8', '#F2C14E', '#A9C08F', '#E2B7B0'];
 
-const spots = hotspots.map((h) => {
+const spots = hotspots.map((h, i) => {
   const [x1, y1, x2, y2] = h.box;
   const style = [
     `left:${pct(x1, ROOM_SIZE.width)}`,
     `top:${pct(y1, ROOM_SIZE.height)}`,
     `width:${pct(x2 - x1, ROOM_SIZE.width)}`,
     `height:${pct(y2 - y1, ROOM_SIZE.height)}`,
+    `--tint:${tints[i % tints.length]}`,
   ].join(';');
 
   if (h.kind === 'project') {
@@ -32,7 +31,7 @@ const spots = hotspots.map((h) => {
       body: [p.data.summary],
       tags: p.data.tags,
       links: [
-        { href: `/projects/${p.id}`, text: 'Read the full write-up →', primary: true },
+        { href: `/projects/${p.id}`, text: 'Read the full write-up ▸', primary: true },
         ...(p.data.repo ? [{ href: p.data.repo, text: 'Code on GitHub', primary: false }] : []),
       ],
     };
@@ -49,71 +48,70 @@ const spots = hotspots.map((h) => {
   };
 });
 ---
-<section class="room-hero" aria-labelledby="room-title">
-  <div class="intro">
-    <div class="badge" aria-hidden={avatarSrc ? undefined : 'true'}>
-      {avatarSrc
-        ? <img src={avatarSrc} alt="Kiran Balamurugan" width="96" height="96" />
-        : <span>K</span>}
+<section class="room-hero" aria-labelledby="intro-title">
+  <div class="blurbg" aria-hidden="true"></div>
+
+  <div class="frame">
+    <div class="room" style={`aspect-ratio:${ROOM_SIZE.width} / ${ROOM_SIZE.height}`}>
+      <img
+        src="/room-1600.webp"
+        srcset="/room-960.webp 960w, /room-1600.webp 1600w, /room-2576.webp 2576w"
+        sizes="(min-width: 1280px) 1240px, 100vw"
+        width={ROOM_SIZE.width}
+        height={ROOM_SIZE.height}
+        alt="An illustrated cutaway of Kiran's room at dusk: Edinburgh Castle through the window, a desk with two monitors, an EEG headset, a vinyl record, a GPU tower, a lemon loaf on a side table and a judo gi with a red belt on the wall."
+        fetchpriority="high"
+        decoding="async"
+      />
+      {spots.map((s) => (
+        <button
+          type="button"
+          class="spot"
+          style={s.style}
+          data-open={`panel-${s.id}`}
+          aria-haspopup="dialog"
+          aria-label={`${s.label}: ${s.title}`}
+        >
+          <span class="label">{s.label}</span>
+          <span class="dot" aria-hidden="true"></span>
+        </button>
+      ))}
     </div>
-    <div class="intro-text">
-      <p class="kicker">AI ENGINEER · EDINBURGH</p>
-      <h1 id="room-title">Kiran Balamurugan</h1>
-      <p class="lede">
-        MSc Artificial Intelligence at the University of Edinburgh, working on
-        multimodal machine learning and the systems around it.
+
+    <div class="biocard" id="biocard">
+      <button type="button" class="card-close" data-dismiss aria-label="Close introduction">×</button>
+      <div class="row">
+        <img class="avatar" src="/avatar.jpg" alt="Kiran Balamurugan" width="64" height="64" />
+        <div>
+          <p class="kicker">Hi, I'm Kiran</p>
+          <h1 id="intro-title">AI engineer across research, code &amp; product</h1>
+        </div>
+      </div>
+      <p class="bio">
+        I'm an MSc Artificial Intelligence graduate from the University of Edinburgh,
+        working on multimodal machine learning and the systems around it — from
+        research pipelines and GPU kernels to AI agents.
       </p>
-      <p class="hint">
-        <span class="hint-dot" aria-hidden="true"></span>
-        This is my room. Pick anything in it to see what I've been working on.
-      </p>
-    </div>
-    <div class="intro-cta">
-      <a class="btn primary" href="#work">Prefer a list?</a>
-      <a class="btn ghost" href="/Kiran_Balamurugan_CV.pdf" target="_blank" rel="noopener">CV</a>
+      <button type="button" class="explore" data-dismiss>Explore my room ▸</button>
     </div>
   </div>
 
-  <div class="room" style={`aspect-ratio:${ROOM_SIZE.width} / ${ROOM_SIZE.height}`}>
-    <img
-      src="/room-1600.webp"
-      srcset="/room-960.webp 960w, /room-1600.webp 1600w, /room-2576.webp 2576w"
-      sizes="(min-width: 1280px) 1240px, 100vw"
-      width={ROOM_SIZE.width}
-      height={ROOM_SIZE.height}
-      alt="An illustrated cutaway of Kiran's room at dusk: Edinburgh Castle through the window, a desk with two monitors, an EEG headset, a vinyl record, a GPU tower, a lemon loaf on a side table and a judo gi with a red belt on the wall."
-      fetchpriority="high"
-      decoding="async"
-    />
-    {spots.map((s) => (
-      <button
-        type="button"
-        class="spot"
-        style={s.style}
-        data-open={`panel-${s.id}`}
-        aria-haspopup="dialog"
-        aria-label={`${s.label}: ${s.title}`}
-      >
-        <span class="label">{s.label}</span>
-        <span class="dot" aria-hidden="true"></span>
-      </button>
-    ))}
-  </div>
+  <a class="list-link" href="#work">Prefer a list? Everything's below ↓</a>
 
   {spots.map((s) => (
     <dialog class="panel" id={`panel-${s.id}`} aria-labelledby={`panel-${s.id}-title`}>
       <button type="button" class="close" data-close aria-label="Close">×</button>
-      <p class="p-category">{s.category.toUpperCase()}</p>
+      <p class="p-category">{s.category}</p>
       <h2 id={`panel-${s.id}-title`}>{s.title}</h2>
-      {s.body.map((para) => <p class="p-body">{para}</p>)}
       {s.tags.length > 0 && (
         <div class="tags">{s.tags.map((t) => <span class="tag">{t}</span>)}</div>
       )}
+      {s.body.map((para) => <p class="p-body">{para}</p>)}
       {s.links.length > 0 && (
         <div class="p-links">
           {s.links.map((l) => (
             <a
-              class={l.primary ? 'btn primary' : 'btn ghost'}
+              class={l.primary ? 'pbtn primary' : 'pbtn ghost'}
               href={l.href}
               {...(l.href.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
             >{l.text}</a>
@@ -126,91 +124,49 @@ const spots = hotspots.map((h) => {
 
 <style>
   .room-hero {
-    --night: #333147;
-    background: var(--night);
-    color: #F4F1E8;
-    padding: 2.5rem 1.25rem 3rem;
-  }
-
-  /* ---------- intro card ---------- */
-  .intro {
-    max-width: 1240px;
-    margin: 0 auto 1.75rem;
-    display: grid;
-    grid-template-columns: auto 1fr auto;
-    gap: 1.5rem;
-    align-items: center;
-  }
-  .badge {
-    width: 96px;
-    height: 96px;
-    border-radius: 50%;
+    --paper: #FBF6EC;
+    --bark: #2E2418;
+    --pink: #D94F70;
+    position: relative;
     overflow: hidden;
-    border: 3px solid #E2B7B0;
-    background: #630000;
-    display: grid;
-    place-items: center;
-    flex-shrink: 0;
+    padding: 5.5rem 1.25rem 2.5rem;
+    min-height: 100vh;
+    background: #333147;
+    isolation: isolate;
   }
-  .badge img { width: 100%; height: 100%; object-fit: cover; }
-  .badge span { font-family: var(--font-display); font-size: 2.6rem; color: #F4F1E8; }
-  .kicker { color: #E2B7B0; letter-spacing: 3px; font-size: 0.75rem; margin-bottom: 0.3rem; }
-  h1 { font-size: clamp(2rem, 4.5vw, 3rem); letter-spacing: -0.02em; margin-bottom: 0.4rem; }
-  .lede { color: #D9CFC4; max-width: 58ch; margin-bottom: 0.6rem; }
-  .hint { color: #F4F1E8; font-size: 0.92rem; display: flex; align-items: center; gap: 0.6rem; }
-  .hint-dot, .dot {
-    width: 10px;
-    height: 10px;
-    border-radius: 50%;
-    background: #F2C14E;
-    box-shadow: 0 0 0 0 rgba(242, 193, 78, 0.7);
-    animation: pulse 2.2s ease-out infinite;
-    flex-shrink: 0;
+  /* Blurred, darkened copy of the room fills the page behind the framed room. */
+  .blurbg {
+    position: absolute;
+    inset: -60px;
+    z-index: -1;
+    background: url('/room-960.webp') center / cover no-repeat;
+    filter: blur(38px) brightness(0.55) saturate(1.15);
   }
-  @keyframes pulse {
-    0% { box-shadow: 0 0 0 0 rgba(242, 193, 78, 0.65); }
-    70% { box-shadow: 0 0 0 12px rgba(242, 193, 78, 0); }
-    100% { box-shadow: 0 0 0 0 rgba(242, 193, 78, 0); }
-  }
-  .intro-cta { display: flex; gap: 0.6rem; flex-wrap: wrap; justify-content: flex-end; }
 
-  .btn {
-    display: inline-block;
-    padding: 0.6rem 1.2rem;
-    border-radius: 999px;
-    font-size: 0.88rem;
-    letter-spacing: 0.4px;
-    transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
-  }
-  .btn:hover { transform: translateY(-2px); }
-  .btn.primary { background: #810100; color: #F4F1E8; border: 1px solid #810100; }
-  .btn.primary:hover { background: #630000; color: #F4F1E8; }
-  .btn.ghost { border: 1px solid rgba(244, 241, 232, 0.45); color: #F4F1E8; }
-  .btn.ghost:hover { border-color: #E2B7B0; color: #E2B7B0; }
+  .frame { position: relative; max-width: 1240px; margin: 0 auto; }
 
   /* ---------- the room ---------- */
   .room {
     position: relative;
-    max-width: 1240px;
-    margin: 0 auto;
     border-radius: 18px;
     overflow: hidden;
-    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.35);
+    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.45);
   }
   .room img { display: block; width: 100%; height: 100%; }
 
   .spot {
     position: absolute;
     background: transparent;
-    border: 2px solid transparent;
-    border-radius: 14px;
+    border: 2px solid color-mix(in srgb, var(--tint) 75%, transparent);
+    border-radius: 13px;
     cursor: pointer;
     padding: 0;
-    transition: border-color 0.2s ease, background-color 0.2s ease;
+    transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
   }
   .spot:hover, .spot:focus-visible {
-    border-color: rgba(242, 193, 78, 0.9);
-    background: rgba(242, 193, 78, 0.12);
+    border-color: var(--tint);
+    background: color-mix(in srgb, var(--tint) 16%, transparent);
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--tint) 30%, transparent);
     outline: none;
   }
   .label {
@@ -219,94 +175,215 @@ const spots = hotspots.map((h) => {
     top: 0;
     transform: translate(-50%, -55%);
     white-space: nowrap;
-    font-family: var(--font-display);
+    font-family: var(--font-accent);
     font-style: italic;
-    font-size: clamp(0.68rem, 1vw, 0.85rem);
-    padding: 0.2rem 0.65rem;
+    font-weight: 500;
+    font-size: clamp(0.7rem, 1vw, 0.88rem);
+    padding: 0.22rem 0.7rem;
     border-radius: 999px;
-    background: rgba(27, 23, 23, 0.82);
-    color: #F4F1E8;
-    border: 1px solid rgba(226, 183, 176, 0.5);
+    background: rgba(46, 36, 24, 0.85);
+    color: #fff;
     pointer-events: none;
-    transition: background-color 0.2s ease;
+    transition: background-color 0.2s ease, transform 0.2s ease;
   }
-  .spot:hover .label, .spot:focus-visible .label { background: #810100; }
+  .spot:hover .label, .spot:focus-visible .label {
+    background: var(--bark);
+    transform: translate(-50%, -70%);
+  }
   .dot {
     display: none;
     position: absolute;
     left: 50%;
     top: 50%;
-    transform: translate(-50%, -50%);
+    width: 12px;
+    height: 12px;
+    margin: -6px 0 0 -6px;
+    border-radius: 50%;
+    background: var(--tint);
+    animation: pulse 2.2s ease-out infinite;
+  }
+  @keyframes pulse {
+    0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--tint) 70%, transparent); }
+    70% { box-shadow: 0 0 0 12px transparent; }
+    100% { box-shadow: 0 0 0 0 transparent; }
   }
 
-  /* Small screens: name tags would crowd the picture, so show pulsing dots
-     instead (tap one to open it). The full list sits just below the room. */
+  /* ---------- intro card (floats over the top of the room) ---------- */
+  .biocard {
+    position: absolute;
+    top: 2rem;
+    left: 50%;
+    width: min(520px, calc(100% - 2rem));
+    transform: translateX(-50%);
+    background: rgba(251, 246, 236, 0.98);
+    color: var(--bark);
+    border-radius: 18px;
+    padding: 18px 20px 20px;
+    box-shadow: 0 22px 60px rgba(46, 36, 24, 0.4);
+    transition: opacity 0.35s ease, transform 0.35s ease, visibility 0.35s;
+    animation: card-in 0.6s ease-out both 0.2s;
+  }
+  @keyframes card-in {
+    from { opacity: 0; transform: translate(-50%, 16px); }
+    to { opacity: 1; transform: translate(-50%, 0); }
+  }
+  .biocard.hidden {
+    opacity: 0;
+    visibility: hidden;
+    transform: translate(-50%, -12px);
+    animation: none;
+  }
+  .row { display: flex; gap: 14px; align-items: center; margin-bottom: 0.75rem; padding-right: 1.75rem; }
+  .avatar {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid #fff;
+    box-shadow: 0 0 0 2px var(--pink);
+    flex-shrink: 0;
+  }
+  .kicker {
+    color: var(--pink);
+    text-transform: uppercase;
+    letter-spacing: 1.3px;
+    font-size: 0.72rem;
+    font-weight: 500;
+    margin-bottom: 0.15rem;
+  }
+  .biocard h1 { font-size: 1.2rem; line-height: 1.3; color: var(--bark); }
+  .bio { font-size: 0.95rem; line-height: 1.6; color: #4A3D30; margin-bottom: 1rem; }
+  .explore {
+    font: 500 0.92rem var(--font-body);
+    background: var(--bark);
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    padding: 0.65rem 1.1rem;
+    cursor: pointer;
+    transition: transform 0.2s ease, background-color 0.2s ease;
+  }
+  .explore:hover { transform: translateY(-2px); background: #810100; }
+  .card-close {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    width: 30px;
+    height: 30px;
+    border: none;
+    border-radius: 50%;
+    background: transparent;
+    color: var(--bark);
+    font-size: 1.3rem;
+    line-height: 1;
+    cursor: pointer;
+  }
+  .card-close:hover { background: rgba(46, 36, 24, 0.08); }
+
+  .list-link {
+    display: block;
+    width: fit-content;
+    margin: 1.25rem auto 0;
+    font-size: 0.88rem;
+    color: rgba(251, 246, 236, 0.85);
+  }
+  .list-link:hover { color: #F2C14E; }
+
+  /* Small screens: the card sits above the room instead of over it,
+     and the name tags turn into tappable dots. */
   @media (max-width: 860px) {
-    .intro { grid-template-columns: auto 1fr; }
-    .intro-cta { grid-column: 1 / -1; justify-content: flex-start; }
+    .room-hero { padding-top: 6.5rem; min-height: 0; }
+    .frame { display: flex; flex-direction: column-reverse; gap: 1rem; }
+    .biocard {
+      position: relative;
+      top: 0;
+      left: 0;
+      width: 100%;
+      transform: none;
+      animation: none;
+    }
+    .biocard.hidden { display: none; }
     .label { display: none; }
     .dot { display: block; }
+    .spot { border-color: transparent; }
     .room { border-radius: 12px; }
-  }
-  @media (max-width: 520px) {
-    .room-hero { padding: 1.75rem 0.75rem 2.25rem; }
-    .intro { grid-template-columns: 1fr; gap: 1rem; }
-    .badge { width: 72px; height: 72px; }
-    .badge span { font-size: 2rem; }
   }
 
   /* ---------- project panel ---------- */
   .panel {
-    width: min(560px, calc(100vw - 2rem));
+    width: min(600px, calc(100vw - 2rem));
     max-height: calc(100vh - 3rem);
     margin: auto;
-    padding: 2rem 2rem 1.75rem;
-    border: 1px solid var(--line);
+    padding: 1.75rem 1.9rem 1.6rem;
+    border: none;
     border-radius: 18px;
-    background: var(--card);
-    color: var(--ink);
-    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.35);
+    background: var(--paper);
+    color: var(--bark);
+    box-shadow: 0 22px 60px rgba(46, 36, 24, 0.45);
   }
   .panel[open] { animation: rise 0.25s ease-out; }
-  .panel::backdrop { background: rgba(27, 23, 23, 0.55); backdrop-filter: blur(3px); }
+  .panel::backdrop { background: rgba(30, 24, 18, 0.55); backdrop-filter: blur(3px); }
   @keyframes rise {
     from { opacity: 0; transform: translateY(14px) scale(0.98); }
     to { opacity: 1; transform: none; }
   }
   .close {
     position: absolute;
-    top: 0.9rem;
-    right: 0.9rem;
-    width: 34px;
-    height: 34px;
+    top: 0.85rem;
+    right: 0.85rem;
+    width: 32px;
+    height: 32px;
     border-radius: 50%;
-    border: 1px solid var(--line);
+    border: none;
     background: transparent;
-    color: var(--ink);
-    font-size: 1.3rem;
+    color: var(--bark);
+    font-size: 1.4rem;
     line-height: 1;
     cursor: pointer;
   }
-  .close:hover { border-color: var(--cherry); color: var(--cherry); }
-  .p-category { font-size: 0.7rem; letter-spacing: 2px; color: var(--cherry); margin: 0 2.5rem 0.5rem 0; }
-  .panel h2 { font-size: 1.5rem; margin: 0 2rem 0.9rem 0; }
-  .p-body { color: var(--ink-soft); margin-bottom: 0.8rem; }
-  .tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 1rem 0 0.25rem; }
-  .tag {
+  .close:hover { background: rgba(46, 36, 24, 0.08); }
+  .p-category {
     font-size: 0.72rem;
-    padding: 0.25rem 0.7rem;
-    border-radius: 999px;
-    background: color-mix(in srgb, var(--maroon) 8%, transparent);
-    color: var(--maroon);
+    letter-spacing: 1.3px;
+    text-transform: uppercase;
+    font-weight: 500;
+    color: var(--pink);
+    margin: 0 2.5rem 0.4rem 0;
   }
-  :global([data-theme='dark']) .tag { color: var(--rose); }
-  .p-links { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1.25rem; }
-  .panel .btn.ghost { border-color: var(--line); color: var(--ink); }
-  .panel .btn.ghost:hover { border-color: var(--cherry); color: var(--cherry); }
+  .panel h2 { font-size: 1.65rem; line-height: 1.25; color: var(--bark); margin: 0 2rem 0.8rem 0; }
+  .p-body { color: #4A3D30; margin-bottom: 0.8rem; line-height: 1.65; }
+  .tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 1rem; }
+  .tag {
+    font-size: 0.75rem;
+    font-weight: 500;
+    padding: 0.22rem 0.65rem;
+    border-radius: 999px;
+    background: #F3E3D3;
+    color: #6B3A2A;
+  }
+  .p-links { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1.2rem; }
+  .pbtn {
+    display: inline-block;
+    padding: 0.6rem 1.05rem;
+    border-radius: 10px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+  }
+  .pbtn:hover { transform: translateY(-2px); }
+  .pbtn.primary { background: var(--bark); color: #fff; }
+  .pbtn.primary:hover { background: #810100; color: #fff; }
+  .pbtn.ghost { border: 1.5px solid rgba(46, 36, 24, 0.25); color: var(--bark); }
+  .pbtn.ghost:hover { border-color: var(--bark); color: var(--bark); }
 </style>
 
 <script>
   function setupRoom() {
+    const card = document.getElementById('biocard');
+    card?.querySelectorAll('[data-dismiss]').forEach((b) =>
+      b.addEventListener('click', () => card.classList.add('hidden'))
+    );
+
     document.querySelectorAll<HTMLButtonElement>('.room .spot').forEach((btn) => {
       btn.addEventListener('click', () => {
         const panel = document.getElementById(btn.dataset.open ?? '') as HTMLDialogElement | null;
@@ -317,11 +394,10 @@ const spots = hotspots.map((h) => {
       panel.querySelector('[data-close]')?.addEventListener('click', () => panel.close());
       // Clicking the dimmed backdrop (outside the card) closes the panel.
       panel.addEventListener('click', (e) => {
-        if (e.target === panel) {
-          const r = panel.getBoundingClientRect();
-          const inside = e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom;
-          if (!inside) panel.close();
-        }
+        if (e.target !== panel) return;
+        const r = panel.getBoundingClientRect();
+        const inside = e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom;
+        if (!inside) panel.close();
       });
     });
   }
