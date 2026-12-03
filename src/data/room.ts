@@ -81,14 +81,17 @@ export const hotspots: Hotspot[] = [
 
   // ---------- Work ----------
   {
-    id: 'outamation', kind: 'custom', label: 'Outamation', box: [365, 740, 770, 930],
-    line: 'These mortgage files are from my Outamation externship, where I built a RAG pipeline to answer questions over documents like these.',
+    id: 'outamation', kind: 'custom', label: 'Document AI (RAG)', box: [365, 740, 770, 930],
+    line: 'This tray is document AI: at my Outamation externship I built a RAG pipeline that reads mortgage paperwork — bank statements, appraisals, contracts, pay slips — and answers questions about it.',
     category: 'Externship · Outamation via Extern · Remote, US · May–Jul 2025',
-    title: 'RAG over mortgage documents',
+    title: 'Document intelligence: RAG over mortgage paperwork',
     body: [
-      'Developed a RAG pipeline for querying and extracting information from mortgage documents — bank statements, appraisal reports, contracts and pay slips.',
-      'Implemented hybrid retrieval (dense embeddings + keyword search) with LlamaIndex and bge-small-en-v1.5 to improve answer relevance.',
-      'Designed a caching layer for frequent queries, cutting latency on repeated document questions.',
+      'Mortgage decisions run on paperwork — bank statements, appraisal reports, contracts and pay slips, each in its own format and often many pages long. Finding one figure or clause by hand is slow and easy to get wrong.',
+      'As an AI-Powered Workflow Automation Extern at Outamation, I built a retrieval-augmented generation (RAG) pipeline that turns that pile into something you can question in plain English, with answers grounded in the source documents.',
+      'Ingestion: parsed the PDFs with PyMuPDF and indexed them with LlamaIndex using bge-small-en-v1.5 embeddings.',
+      'Retrieval: hybrid search that combines dense embeddings with keyword matching — semantic search understands what a question means, while keyword search catches exact terms like names, dates and figures — to improve answer relevance.',
+      'Speed: a caching layer for frequent queries, cutting latency on repeated questions about the same documents.',
+      'Evaluation: ran a comparative evaluation of LLMs within the pipeline.',
     ],
   },
   {

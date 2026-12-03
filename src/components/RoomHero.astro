@@ -129,7 +129,11 @@ const spots = await Promise.all(
           <div class="tags">{s.tags.map((t) => <span class="tag">{t}</span>)}</div>
         )}
         {s.lead && <p class="lead">{s.lead}</p>}
-        {s.body.map((para) => <p>{para}</p>)}
+        {s.body.map((para) => {
+          // "Ingestion: ..." style paragraphs get a bold lead-in.
+          const m = para.match(/^([A-Z][\w ]{0,24}):\s(.*)$/s);
+          return m ? <p><strong>{m[1]}:</strong> {m[2]}</p> : <p>{para}</p>;
+        })}
         {s.Content && <div class="prose"><s.Content /></div>}
         {s.links.length > 0 && (
           <div class="links">
