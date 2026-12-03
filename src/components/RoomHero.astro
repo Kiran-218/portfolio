@@ -4,7 +4,7 @@ import { hotspots, ROOM_SIZE } from '../data/room';
 
 // Put a square photo/illustration at public/avatar.jpg and set this to '/avatar.jpg'.
 // While it's null, the badge shows a "K" monogram instead.
-const avatarSrc: string | null = null;
+const avatarSrc: string | null = '/avatar.jpg';
 
 const projects = await getCollection('projects');
 const byId = new Map(projects.map((p) => [p.id, p]));
