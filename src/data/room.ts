@@ -4,10 +4,14 @@
 // illustration (public/room-*.webp). The component turns these into
 // percentages, so the hotspots stay on their objects at any screen size.
 //
+// `line` is what "Kiran" says in the speech bubble (typed out) after the room
+// zooms in on the object, just before the panel opens. First person, one or
+// two sentences.
+//
 // Two kinds of hotspot:
-//   - `project`: opens a panel built from the Markdown file in
-//     src/content/projects/<project>.md (title, summary, tags, repo link).
-//   - `custom`:  opens a panel with the text written here. Edit freely.
+//   - `project`: the panel shows the full write-up from
+//     src/content/projects/<project>.md.
+//   - `custom`:  the panel shows the text written here. Edit freely.
 
 export const ROOM_SIZE = { width: 2576, height: 1438 };
 
@@ -16,7 +20,9 @@ type Box = [number, number, number, number];
 interface Base {
   id: string;
   label: string; // the little name tag shown on the object
+  line: string; // speech-bubble line
   box: Box;
+  labelBottom?: boolean; // put the name tag at the bottom of the box instead of the top
 }
 
 export interface ProjectHotspot extends Base {
@@ -35,22 +41,54 @@ export interface CustomHotspot extends Base {
 export type Hotspot = ProjectHotspot | CustomHotspot;
 
 export const hotspots: Hotspot[] = [
-  // ---------- Work ----------
-  { id: 'dissertation', kind: 'project', project: 'dissertation',
-    label: 'WARSHARE research', box: [1355, 415, 1675, 700] },
-  { id: 'triton', kind: 'project', project: 'glm-asr-kernels',
-    label: 'GPU kernels', box: [1535, 925, 1670, 1205] },
-  { id: 'eeg', kind: 'project', project: 'eeg-emotion',
-    label: 'EEG emotions', box: [1165, 470, 1320, 740] },
-  { id: 'retina', kind: 'project', project: 'diabetic-retinopathy',
-    label: 'Retinopathy', box: [1390, 175, 1540, 400] },
-  { id: 'nmt', kind: 'project', project: 'nmt-anlp',
-    label: 'German → English', box: [385, 800, 620, 925] },
-  { id: 'spotify', kind: 'project', project: 'spotify-recommender',
-    label: 'Artist recommender', box: [1580, 775, 1790, 900] },
+  // ---------- Research & projects ----------
   {
-    id: 'wayfair', kind: 'custom', label: 'Wayfair AI agents', box: [1745, 225, 2080, 575],
-    category: 'Externship · Wayfair via Extern · Remote, US',
+    id: 'dissertation', kind: 'project', project: 'dissertation',
+    label: 'WARSHARE research', box: [1370, 410, 1690, 700],
+    line: 'My MSc dissertation, done within the WARSHARE project: I tested whether image–caption mismatch can flag propaganda across 92 Russian-language Telegram channels.',
+  },
+  {
+    id: 'triton', kind: 'project', project: 'glm-asr-kernels',
+    label: 'GPU kernels', box: [1555, 925, 1690, 1205],
+    line: 'This is where I wrote custom Triton GPU kernels for speech-recognition inference — and cut end-to-end latency by 70.4%.',
+  },
+  {
+    id: 'eeg', kind: 'project', project: 'eeg-emotion',
+    label: 'EEG emotions', box: [1175, 470, 1315, 725],
+    line: 'My first published paper — classifying emotional states from EEG signals, at IEEE ICBSII 2024.',
+  },
+  {
+    id: 'retina', kind: 'project', project: 'diabetic-retinopathy',
+    label: 'Retinopathy', box: [1400, 165, 1555, 395],
+    line: 'Pinned up here: how well diabetic retinopathy classifiers hold up when you move them to a different dataset.',
+  },
+  {
+    id: 'nmt', kind: 'project', project: 'nmt-anlp',
+    label: 'German → English', box: [445, 960, 522, 1210], labelBottom: true,
+    line: 'My German–English translation Transformer, trained from scratch and taken apart with a proper error analysis.',
+  },
+  {
+    id: 'spotify', kind: 'project', project: 'spotify-recommender',
+    label: 'Artist recommender', box: [1605, 780, 1845, 885], labelBottom: true,
+    line: 'Which artists should collaborate next? We framed it as link prediction on Spotify data — I built the K-NN side.',
+  },
+
+  // ---------- Work ----------
+  {
+    id: 'outamation', kind: 'custom', label: 'Outamation', box: [365, 740, 770, 930],
+    line: 'These mortgage files are from my Outamation externship, where I built a RAG pipeline to answer questions over documents like these.',
+    category: 'Externship · Outamation via Extern · Remote, US · May–Jul 2025',
+    title: 'RAG over mortgage documents',
+    body: [
+      'Developed a RAG pipeline for querying and extracting information from mortgage documents — bank statements, appraisal reports, contracts and pay slips.',
+      'Implemented hybrid retrieval (dense embeddings + keyword search) with LlamaIndex and bge-small-en-v1.5 to improve answer relevance.',
+      'Designed a caching layer for frequent queries, cutting latency on repeated document questions.',
+    ],
+  },
+  {
+    id: 'wayfair', kind: 'custom', label: 'Wayfair AI agents', box: [1765, 215, 2105, 540],
+    line: 'My n8n whiteboard — at my Wayfair externship I built market-intelligence AI agents and was named a Top Performer.',
+    category: 'Externship · Wayfair via Extern · Remote, US · Sep–Nov 2026',
     title: 'Market-intelligence AI agents in n8n',
     body: [
       'Completed five projects building market-intelligence AI agents in n8n, including a consumer trend discovery agent that scans sources such as Amazon and design blogs to spot rising area-rug trends and explain why they are rising.',
@@ -59,7 +97,8 @@ export const hotspots: Hotspot[] = [
     ],
   },
   {
-    id: 'captioning', kind: 'custom', label: 'Captioning', box: [1675, 565, 1850, 770],
+    id: 'captioning', kind: 'custom', label: 'Captioning', box: [1690, 545, 1875, 770],
+    line: 'On my second screen: captions. I quality-check machine-generated captions for the University, and sit on its Captioning Standards Committee.',
     category: 'Work · University of Edinburgh · Nov 2025 – present',
     title: 'Media Captioning Editor, DLAM',
     body: [
@@ -70,31 +109,21 @@ export const hotspots: Hotspot[] = [
 
   // ---------- Me ----------
   {
-    id: 'about', kind: 'custom', label: 'About me', box: [2090, 380, 2390, 860],
+    id: 'about', kind: 'custom', label: 'About me', box: [2105, 375, 2415, 870],
+    line: 'That’s my judo gi — and yes, the red belt is mine. Here’s a bit more about me.',
     category: 'About',
     title: 'Hi, I’m Kiran',
     body: [
-      'I did my MSc in Artificial Intelligence at the University of Edinburgh, after a BE in Electronics and Communication Engineering at Anna University.',
+      'I did my MSc in Artificial Intelligence at the University of Edinburgh, graduating in November 2026, after a BE in Electronics and Communication Engineering at Anna University.',
       'Outside work you’ll find me on the judo mat — that’s my red belt on the hook.',
     ],
-    link: { href: '/about', text: 'More about me →' },
+    link: { href: '/about', text: 'More about me ▸' },
   },
   {
-    id: 'baking', kind: 'custom', label: 'Off the clock', box: [1790, 860, 2195, 1060],
+    id: 'baking', kind: 'custom', label: 'Off the clock', box: [1810, 880, 2200, 1060], labelBottom: true,
+    line: 'And when I’m not at the desk, I’m baking.',
     category: 'Off the clock',
     title: 'Lemon loaf',
     body: ['I love baking.'],
-  },
-  {
-    id: 'camera', kind: 'custom', label: 'Photography', box: [665, 755, 770, 840],
-    category: 'Off the clock',
-    title: 'Photography',
-    body: ['I’m learning exposure, ISO and shutter speed on a compact camera.'],
-  },
-  {
-    id: 'racket', kind: 'custom', label: 'Badminton', box: [2210, 865, 2380, 1255],
-    category: 'Off the clock',
-    title: 'Badminton',
-    body: ['I play badminton.'],
   },
 ];
