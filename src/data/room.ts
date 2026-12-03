@@ -81,17 +81,19 @@ export const hotspots: Hotspot[] = [
 
   // ---------- Work ----------
   {
-    id: 'outamation', kind: 'custom', label: 'Document AI (RAG)', box: [365, 740, 770, 930],
-    line: 'This tray is document AI: at my Outamation externship I built a RAG pipeline that reads mortgage paperwork — bank statements, appraisals, contracts, pay slips — and answers questions about it.',
+    id: 'outamation', kind: 'custom', label: 'Document extraction', box: [365, 740, 770, 930],
+    line: 'This tray is my document-extraction work: at Outamation I built a pipeline that pulls the text out of mortgage PDFs and answers questions about them, using an open-source LLM running locally.',
     category: 'Externship · Outamation via Extern · Remote, US · May–Jul 2025',
-    title: 'Document intelligence: RAG over mortgage paperwork',
+    title: 'Document extraction & RAG for mortgage paperwork',
     body: [
       'Mortgage decisions run on paperwork — bank statements, appraisal reports, contracts and pay slips, each in its own format and often many pages long. Finding one figure or clause by hand is slow and easy to get wrong.',
-      'As an AI-Powered Workflow Automation Extern at Outamation, I built a retrieval-augmented generation (RAG) pipeline that turns that pile into something you can question in plain English, with answers grounded in the source documents.',
-      'Ingestion: parsed the PDFs with PyMuPDF and indexed them with LlamaIndex using bge-small-en-v1.5 embeddings.',
-      'Retrieval: hybrid search that combines dense embeddings with keyword matching — semantic search understands what a question means, while keyword search catches exact terms like names, dates and figures — to improve answer relevance.',
-      'Speed: a caching layer for frequent queries, cutting latency on repeated questions about the same documents.',
-      'Evaluation: ran a comparative evaluation of LLMs within the pipeline.',
+      'As an AI-Powered Workflow Automation Extern at Outamation, I worked through the full document-processing chain, from annotating and OCR-ing documents to a working question-answering pipeline that answers in plain English from the source files.',
+      'Annotation: labelled pay slips and invoices in Label Studio, and preprocessed scanned documents to improve OCR accuracy.',
+      'Extraction: pulled text and bounding boxes out of mortgage PDFs with PyMuPDF, ready for search and AI models.',
+      'Retrieval: hybrid search over 250-word overlapping chunks — bge-small-en-v1.5 embeddings in a FAISS index, fused with BM25 keyword scores — so it matches on meaning and on exact names, dates and figures.',
+      'Generation: Phi-2 (2.7B), quantised to 4-bit and run locally on CPU with llama.cpp — no paid API — answering from the retrieved passages and showing which documents each answer came from.',
+      'Speed: a query cache returns repeated questions instantly instead of re-running retrieval and generation.',
+      'Evaluation: compared open-source LLMs as part of the programme\u2019s model-evaluation project.',
     ],
   },
   {

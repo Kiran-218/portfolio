@@ -28,9 +28,10 @@ const roles = [
     period: 'May 2025 — Jul 2025',
     location: 'Remote · US-based',
     points: [
-      'Developed a RAG pipeline for querying and extracting information from mortgage documents — bank statements, appraisal reports, contracts, pay slips.',
-      'Implemented hybrid retrieval (dense embeddings + keyword search) with LlamaIndex and bge-small-en-v1.5 to improve answer relevance.',
-      'Designed a caching layer for frequent queries, cutting latency on repeated document questions.',
+      'Built a document-extraction and RAG pipeline for mortgage PDFs — bank statements, appraisal reports, contracts, pay slips — extracting text with PyMuPDF.',
+      'Implemented hybrid retrieval: bge-small-en-v1.5 embeddings in a FAISS index fused with BM25 keyword scores, feeding a 4-bit quantised Phi-2 model run locally with llama.cpp.',
+      'Added a query cache for frequent questions, cutting latency on repeated document queries.',
+      'Annotated pay slips and invoices in Label Studio and preprocessed scanned documents for OCR.',
     ],
   },
 ];
