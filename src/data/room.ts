@@ -73,6 +73,12 @@ export const hotspots: Hotspot[] = [
     line: 'Which artists should collaborate next? We framed it as link prediction on Spotify data — I built the K-NN side.',
   },
 
+  {
+    id: 'camera', kind: 'project', project: 'source-camera-id',
+    label: 'Camera forensics', box: [815, 855, 920, 945], labelBottom: true,
+    line: 'My undergrad thesis: working out which camera took a photo from the noise its sensor leaves behind. Our best model, VGG-19, reached 97.23% accuracy.',
+  },
+
   // ---------- Work ----------
   {
     id: 'outamation', kind: 'custom', label: 'Outamation', box: [365, 740, 770, 930],
