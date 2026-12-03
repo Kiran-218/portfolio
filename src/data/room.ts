@@ -93,7 +93,6 @@ export const hotspots: Hotspot[] = [
       'Retrieval: hybrid search over 250-word overlapping chunks — bge-small-en-v1.5 embeddings in a FAISS index, fused with BM25 keyword scores — so it matches on meaning and on exact names, dates and figures.',
       'Generation: Phi-2 (2.7B), quantised to 4-bit and run locally on CPU with llama.cpp — no paid API — answering from the retrieved passages and showing which documents each answer came from.',
       'Speed: a query cache returns repeated questions instantly instead of re-running retrieval and generation.',
-      'Evaluation: compared open-source LLMs as part of the programme\u2019s model-evaluation project.',
     ],
   },
   {
