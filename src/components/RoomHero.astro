@@ -33,6 +33,7 @@ const spots = hotspots.map((h, i) => {
       links: [
         { href: `/projects/${p.id}`, text: 'Read the full write-up ▸', primary: true },
         ...(p.data.repo ? [{ href: p.data.repo, text: 'Code on GitHub', primary: false }] : []),
+        ...(p.data.related ? [{ href: p.data.related.url, text: `${p.data.related.label} \u2197`, primary: false }] : []),
       ],
     };
   }

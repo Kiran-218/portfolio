@@ -37,7 +37,7 @@ export type Hotspot = ProjectHotspot | CustomHotspot;
 export const hotspots: Hotspot[] = [
   // ---------- Work ----------
   { id: 'dissertation', kind: 'project', project: 'dissertation',
-    label: 'Propaganda detection', box: [1355, 415, 1675, 700] },
+    label: 'WARSHARE research', box: [1355, 415, 1675, 700] },
   { id: 'triton', kind: 'project', project: 'glm-asr-kernels',
     label: 'GPU kernels', box: [1535, 925, 1670, 1205] },
   { id: 'eeg', kind: 'project', project: 'eeg-emotion',
