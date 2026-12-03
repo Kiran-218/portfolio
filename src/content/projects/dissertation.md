@@ -1,6 +1,6 @@
 ---
 title: Multimodal propaganda detection on Telegram — WARSHARE
-summary: MSc dissertation carried out within WARSHARE, a five-year UKRI-funded University of Edinburgh project on digital participation in war. I built a pipeline testing whether image–caption mismatch can signal propaganda across ~100 Russian-language Telegram channels — M-CLIP mismatch scoring, perceptual hashing for image reuse, and channel-level behavioural clustering.
+summary: MSc dissertation carried out within WARSHARE, a five-year UKRI-funded University of Edinburgh project on digital participation in war. I built a pipeline testing whether image–caption mismatch can signal propaganda across 92 Russian-language Telegram channels — M-CLIP mismatch scoring, perceptual hashing for image reuse, and channel-level behavioural clustering.
 tags: [M-CLIP, Perceptual hashing, HDBSCAN, Python]
 category: Research · WARSHARE
 featured: true
@@ -25,13 +25,13 @@ computational side of that Telegram work.
 
 Propaganda on Telegram is multimodal — images and captions travel together.
 I asked whether **image–caption mismatch** is a viable proxy for propaganda in
-Russian-language Telegram war media, working across roughly 100 channels.
+Russian-language Telegram war media, working across 92 channels.
 Mismatch is treated throughout as a proxy under investigation, not as
 propaganda itself.
 
 ## Approach
 
-- **A gold-standard annotated dataset** of ~400 posts, labelled with a
+- **A gold-standard annotated dataset** of 400 posts, labelled with a
   four-category protocol (frontline reporting, aid/support mobilisation,
   propaganda, plus rejection categories), with inter-annotator agreement
   measured on a second-annotator test set — using a Streamlit annotation app
